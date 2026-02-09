@@ -30,7 +30,7 @@ fn ram_fs_entries_kind() {
 fn mini_fs_entries() {
     let local = LocalFs::new("./tests/local");
 
-    let files = MiniFs::new().mount("/files", local);
+    let files = MiniFs::new(true).mount("/files", local);
 
     assert!(files.entries("/nope").unwrap().next().is_none());
     assert!(files.entries("/files").unwrap().next().is_some());
@@ -55,15 +55,15 @@ fn overriden_entries_0() {
     let f0 = LocalFs::new("./tests/local/");
     let f1 = LocalFs::new("./tests/local/baz");
 
-    let files = MiniFs::new().mount("/f0", f0).mount("/f0", f1);
+    let files = MiniFs::new(true).mount("/f0", f0).mount("/f0", f1);
 
-    let mut entries = files
+    let entries = files
         .entries("/f0")
         .unwrap()
         .collect::<Result<Vec<_>>>()
         .unwrap();
 
-    assert_eq!(1, entries.len());
+    assert_eq!(4, entries.len());
 }
 
 #[test]
@@ -71,15 +71,15 @@ fn overriden_entries_1() {
     let f0 = LocalFs::new("./tests/local/baz");
     let f1 = LocalFs::new("./tests/local/");
 
-    let files = MiniFs::new().mount("/f0", f0).mount("/f0", f1);
+    let files = MiniFs::new(true).mount("/f0", f0).mount("/f0", f1);
 
-    let mut entries = files
+    let entries = files
         .entries("/f0")
         .unwrap()
         .collect::<Result<Vec<_>>>()
         .unwrap();
 
-    assert_eq!(3, entries.len());
+    assert_eq!(4, entries.len());
 }
 
 #[test]

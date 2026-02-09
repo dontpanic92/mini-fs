@@ -12,7 +12,7 @@ fn merge_tup() {
     b.touch("a.txt", String::from("overriden").into_bytes());
     b.touch("c.txt", String::from("c.txt").into_bytes());
 
-    let fs: MiniFs = MiniFs::new().mount("/files", (b, a));
+    let fs: MiniFs = MiniFs::new(true).mount("/files", (b, a));
 
     assert!(fs.open("/files/a.txt").is_ok());
     assert!(fs.open("/files/b.txt").is_ok());
@@ -40,7 +40,7 @@ fn merge_vec() {
     b.touch("a.txt", String::from("overriden").into_bytes());
     b.touch("c.txt", String::from("c.txt").into_bytes());
 
-    let fs: MiniFs = MiniFs::new().mount("/files", vec![b, a]);
+    let fs: MiniFs = MiniFs::new(true).mount("/files", vec![b, a]);
 
     assert!(fs.open("/files/a.txt").is_ok());
     assert!(fs.open("/files/b.txt").is_ok());

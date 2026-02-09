@@ -34,7 +34,7 @@ impl Seek for File {
 }
 
 fn main() {
-    let fs = MiniFs::new().mount("/files", HelloWorldFs);
+    let fs = MiniFs::new(true).mount("/files", HelloWorldFs);
 
     let mut s = String::new();
 

@@ -26,9 +26,9 @@
 //! let gfx = LocalFs::new("./res/images");
 //! let sfx = ZipFs::open("archive.zip")?;
 //!
-//! let assets = MiniFs::new().mount("/gfx", gfx).mount("/sfx", sfx);
+//! let assets = MiniFs::new(true).mount("/gfx", gfx).mount("/sfx", sfx);
 //!
-//! let root = MiniFs::new().mount("/assets", assets);
+//! let root = MiniFs::new(true).mount("/assets", assets);
 //!
 //! let file = root.open("/assets/gfx/trash.gif")?;
 //! # Ok(())
