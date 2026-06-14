@@ -186,8 +186,19 @@ impl Store for MiniFs {
 
         let mut entries = HashMap::new();
         let mut insert_entry = |e: Entry, priority: u32| {
+            // Dedup on the entry's *basename*, not its full `name`. Some
+            // stores (notably `LocalFs`) report entry names relative to the
+            // store root (e.g. listing `/gamedata` yields `gamedata/PALWorld`),
+            // while synthesized child-mount entries use the bare component
+            // (`PALWorld`). Keying on the basename collapses a real directory
+            // and a child mount that share a name into a single listing entry
+            // instead of showing both. `Entry.name` itself is left untouched.
+            let key = Path::new(&e.name)
+                .file_name()
+                .unwrap_or(e.name.as_os_str())
+                .to_ascii_lowercase();
             entries
-                .entry(e.name.to_ascii_lowercase())
+                .entry(key)
                 .and_modify(|pe: &mut PrioritizedEntry| {
                     if pe.priority < priority {
                         *pe = PrioritizedEntry {
