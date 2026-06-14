@@ -15,10 +15,8 @@ use std::io::Result;
 /// nested `*.cpk` packages that get mounted underneath it.
 #[test]
 fn real_dir_and_child_mount_dedup_by_basename() {
-    let root = std::env::temp_dir().join(format!(
-        "mini_fs_child_mount_dedup_{}",
-        std::process::id()
-    ));
+    let root =
+        std::env::temp_dir().join(format!("mini_fs_child_mount_dedup_{}", std::process::id()));
     let _ = fs::remove_dir_all(&root);
     fs::create_dir_all(root.join("gamedata/PALWorld")).unwrap();
     fs::write(root.join("gamedata/PALWorld/loose.txt"), b"loose").unwrap();
