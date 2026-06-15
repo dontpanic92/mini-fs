@@ -1,11 +1,10 @@
 use std::io::{Cursor, Read};
-use std::path::Path;
 
 #[test]
 #[cfg(feature = "tar")]
 fn tar() {
     use mini_fs::prelude::*;
-    use mini_fs::{Store, TarFs};
+    use mini_fs::TarFs;
 
     let file = include_bytes!("archive.tar");
     let tar = TarFs::new(Cursor::new(&file[..]));
@@ -51,9 +50,8 @@ fn tar_gz() {
 #[ignore] // TODO implement tar index
 #[cfg(feature = "tar")]
 fn tar_entries() {
-    use mini_fs::prelude::*;
     use mini_fs::TarFs;
 
     let file = include_bytes!("archive.tar.gz");
-    let tar = TarFs::new(Cursor::new(&file[..])).index().unwrap();
+    let _tar = TarFs::new(Cursor::new(&file[..])).index().unwrap();
 }

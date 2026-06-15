@@ -99,7 +99,6 @@ fn tuple_no_repeats() {
 
 #[test]
 fn local_trait_object_entries() {
-    use mini_fs::prelude::*;
     use mini_fs::{LocalFs, Store};
     use std::path::Path;
 

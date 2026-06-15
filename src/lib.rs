@@ -176,7 +176,7 @@ impl Store for MiniFs {
         Err(Error::from(ErrorKind::NotFound))
     }
 
-    fn entries_path(&self, path: &Path) -> Result<Entries> {
+    fn entries_path(&self, path: &Path) -> Result<Entries<'_>> {
         let candidates = self.collect_candidate(path);
 
         struct PrioritizedEntry {
@@ -271,18 +271,6 @@ impl MiniFs {
     {
         self.goto_dir(path.as_ref())
             .and_then(|f| f.mounts.pop().and_then(|m| Some(m.store)))
-    }
-
-    fn choose_candidate(candidates: Vec<StoreCandidate>) -> Option<StoreCandidate> {
-        candidates
-            .into_iter()
-            .fold(None, |acc: Option<StoreCandidate>, cur| {
-                if acc.is_none() || acc.as_ref().unwrap().priority < cur.priority {
-                    Some(cur)
-                } else {
-                    acc
-                }
-            })
     }
 
     fn collect_candidate<P: AsRef<Path>>(
@@ -423,7 +411,7 @@ impl Store for LocalFs {
             .open(self.root.join(path))
     }
 
-    fn entries_path(&self, path: &Path) -> Result<Entries> {
+    fn entries_path(&self, path: &Path) -> Result<Entries<'_>> {
         // FIXME cloned because lifetimes.
         //let root = self.root.clone();
 
@@ -496,7 +484,7 @@ impl Store for RamFs {
         }
     }
 
-    fn entries_path(&self, path: &Path) -> Result<Entries> {
+    fn entries_path(&self, path: &Path) -> Result<Entries<'_>> {
         Ok(Entries::new(self.index.entries(path).map(|ent| {
             Ok(Entry {
                 name: ent.name.to_os_string(),

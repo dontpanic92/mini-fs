@@ -51,14 +51,14 @@ pub trait Store {
     fn open_path(&self, path: &Path) -> io::Result<Self::File>;
 
     /// Returns an iterator over the files & directory entries in a given path.
-    fn entries_path(&self, _: &Path) -> io::Result<Entries> {
+    fn entries_path(&self, _: &Path) -> io::Result<Entries<'_>> {
         unimplemented!("entries_path is not implemented.")
     }
 }
 
 /// Convenient methods on top of Store.
 pub trait StoreExt: Store {
-    fn entries<P: AsRef<Path>>(&self, path: P) -> io::Result<Entries> {
+    fn entries<P: AsRef<Path>>(&self, path: P) -> io::Result<Entries<'_>> {
         <Self as Store>::entries_path(self, &crate::index::normalize_path(path.as_ref()))
     }
 
@@ -98,7 +98,7 @@ where
     }
 
     #[inline]
-    fn entries_path(&self, path: &Path) -> io::Result<Entries> {
+    fn entries_path(&self, path: &Path) -> io::Result<Entries<'_>> {
         self.store.entries_path(path)
     }
 }
@@ -164,7 +164,7 @@ where
 
     /// Returns an iterator over the entries.
     /// Skips duplicate entries.
-    fn entries_path(&self, path: &Path) -> io::Result<Entries> {
+    fn entries_path(&self, path: &Path) -> io::Result<Entries<'_>> {
         let mut iterators = Vec::with_capacity(self.capacity());
         for store in self.iter() {
             iterators.push(store.entries_path(path)?);

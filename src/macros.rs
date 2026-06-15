@@ -86,7 +86,7 @@ macro_rules! store_tuples {
                 Err(io::Error::from(io::ErrorKind::NotFound))
             }
 
-            fn entries_path(&self, path: &Path) -> io::Result<Entries> {
+            fn entries_path(&self, path: &Path) -> io::Result<Entries<'_>> {
                 // chain all elements from the tuple
                 let raw = store_entries!(self, path, $head, $($tail,)+);
                 Ok(Entries::new(TupleEntries::new(raw)))

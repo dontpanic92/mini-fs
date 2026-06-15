@@ -83,7 +83,7 @@ impl<M> Index<M> {
         Self { root: Node::new() }
     }
 
-    pub fn entries<P: AsRef<Path>>(&self, path: P) -> Entries<M> {
+    pub fn entries<P: AsRef<Path>>(&self, path: P) -> Entries<'_, M> {
         let path = normalize_path(path.as_ref());
         entries(path.into_iter().collect(), &self.root)
     }
@@ -182,7 +182,7 @@ fn get<'a, M>(mut parts: VecDeque<&OsStr>, node: &'a Node<M>) -> Option<&'a M> {
 /// assert_eq!(Path::new("foo"), normalize_path(Path::new("./foo")));
 /// ```
 #[doc(hidden)]
-pub fn normalize_path(path: &Path) -> Cow<Path> {
+pub fn normalize_path(path: &Path) -> Cow<'_, Path> {
     use std::path::Component::*;
     if path.components().any(|c| match c {
         CurDir | ParentDir => true,

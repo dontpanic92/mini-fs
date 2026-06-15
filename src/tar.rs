@@ -65,7 +65,7 @@ impl<T: Read + Seek> Store for TarFs<T> {
         }
     }
 
-    fn entries_path(&self, path: &Path) -> io::Result<Entries> {
+    fn entries_path(&self, path: &Path) -> io::Result<Entries<'_>> {
         if let Some(ref idx) = self.index {
             Ok(Entries::new(idx.entries(path).map(|ent| {
                 let name = ent.name.to_os_string();

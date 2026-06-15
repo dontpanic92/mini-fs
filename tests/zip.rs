@@ -1,5 +1,4 @@
 use std::io::{Cursor, Read};
-use std::path::Path;
 
 #[test]
 #[cfg(feature = "zip")]

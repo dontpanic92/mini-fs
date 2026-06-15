@@ -92,7 +92,7 @@ impl<S: Store> Store for CaselessFs<S> {
     }
 
     /// Iterates over the entries of the inner filesystem.
-    fn entries_path(&self, path: &Path) -> io::Result<Entries> {
+    fn entries_path(&self, path: &Path) -> io::Result<Entries<'_>> {
         self.inner.entries_path(path)
     }
 }
