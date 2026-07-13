@@ -167,9 +167,10 @@ impl Store for MiniFs {
         candidates.sort_by(|a, b| b.priority.cmp(&a.priority));
 
         for candidate in candidates {
-            let res = candidate.mount.store.open_path(&candidate.path);
-            if res.is_ok() {
-                return res;
+            match candidate.mount.store.open_path(&candidate.path) {
+                Ok(file) => return Ok(file),
+                Err(error) if error.kind() == ErrorKind::NotFound => {}
+                Err(error) => return Err(error),
             }
         }
 
