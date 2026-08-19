@@ -166,15 +166,27 @@ impl Store for MiniFs {
 
         candidates.sort_by(|a, b| b.priority.cmp(&a.priority));
 
+        // Walk every candidate mount, highest priority first. A store
+        // that fails for *any* reason must not blind the remaining
+        // (lower-priority) mounts: several games stack multiple
+        // archives on one mount point and expect a miss in the topmost
+        // one to fall through. The first non-`NotFound` error is kept
+        // and surfaced only if no mount could serve the path at all,
+        // so genuinely corrupt archives still report something useful.
+        let mut first_error: Option<Error> = None;
         for candidate in candidates {
             match candidate.mount.store.open_path(&candidate.path) {
                 Ok(file) => return Ok(file),
                 Err(error) if error.kind() == ErrorKind::NotFound => {}
-                Err(error) => return Err(error),
+                Err(error) => {
+                    if first_error.is_none() {
+                        first_error = Some(error);
+                    }
+                }
             }
         }
 
-        Err(Error::from(ErrorKind::NotFound))
+        Err(first_error.unwrap_or_else(|| Error::from(ErrorKind::NotFound)))
     }
 
     fn entries_path(&self, path: &Path) -> Result<Entries<'_>> {
