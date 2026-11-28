@@ -72,7 +72,7 @@ impl<T: Read + Seek> ZipFs<T> {
         let mut archive = self.archive.borrow_mut();
         for i in 0..archive.len() {
             let file = archive.by_index(i)?;
-            let path = file.mangled_name();
+            let path = file.mangled_name()?;
 
             index.insert(path, ());
         }
