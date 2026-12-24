@@ -51,6 +51,18 @@ assert!(files.open("/files/example.txt").is_ok()); // this "example.txt" is from
 assert!(files.open("/files/hello.txt").is_ok());
 ```
 
+## Formatting
+
+Use the stable Rust toolchain from the repository root:
+
+```sh
+cargo +stable fmt -p mini-fs
+cargo +stable fmt -p mini-fs --check
+```
+
+These commands also work from the mini-fs submodule checkout. Rustfmt and Git
+both use LF for Rust source files on Windows, Linux, and macOS.
+
 ## License
 
 ```
